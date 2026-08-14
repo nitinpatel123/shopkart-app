@@ -1,7 +1,7 @@
 # Shopkart — Production-Ready E-Commerce Starter
 ## 🚀 Live Demo
 
-[https://shopkart-c750.onrender.com](https://shopkart-c750.onrender.com)
+[https://shopkart-app-c750.onrender.com](https://shopkart-app-q6g5.onrender.com/)
 
 Full-stack e-commerce app: Node.js + Express backend, **MongoDB** database
 (Mongoose), JWT authentication, Razorpay payments, and a rule-based/AI
