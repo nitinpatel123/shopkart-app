@@ -58,7 +58,7 @@ async function start() {
   "http://localhost:4000",
   "http://localhost:5500",
   "http://127.0.0.1:5500",
-  "https://shopkart-c750.onrender.com",
+  "https://shopkart-app-q6g5.onrender.com",
 ];
 
   app.use(
