@@ -1,0 +1,302 @@
+[
+  {
+    "name": "Wireless Bluetooth Earbuds Pro with ANC",
+    "category": "Electronics",
+    "price": 1799,
+    "mrp": 3499,
+    "rating": 4.4,
+    "reviews": 2318,
+    "stock": 24,
+    "tag": "BESTSELLER",
+    "image": "https://images.unsplash.com/photo-1572569979132-b4f10c9ec185?w=800&h=800&fit=crop&auto=format&q=80",
+    "description": "Active noise cancellation, 30-hour battery life with case, IPX5 sweat resistance, and touch controls. Perfect for workouts and daily commute.",
+    "images": [
+      "https://images.unsplash.com/photo-1572569979132-b4f10c9ec185?w=800&h=800&fit=crop&auto=format&q=80"
+    ]
+  },
+  {
+    "name": "Smart Watch Series X — Fitness & Health Tracker",
+    "category": "Electronics",
+    "price": 2499,
+    "mrp": 4999,
+    "rating": 4.2,
+    "reviews": 1542,
+    "stock": 16,
+    "tag": "SALE",
+    "image": "https://images.unsplash.com/photo-1624096104992-9b4fa3a279dd?w=800&h=800&fit=crop&auto=format&q=80",
+    "description": "1.9-inch AMOLED display, SpO2 & heart-rate monitoring, 7-day battery, 100+ sport modes, calls & notifications on wrist.",
+    "images": [
+      "https://images.unsplash.com/photo-1624096104992-9b4fa3a279dd?w=800&h=800&fit=crop&auto=format&q=80"
+    ]
+  },
+  {
+    "name": "65W Fast Charging Power Bank 20000mAh",
+    "category": "Electronics",
+    "price": 1299,
+    "mrp": 2199,
+    "rating": 4.5,
+    "reviews": 987,
+    "stock": 40,
+    "tag": "",
+    "image": "https://images.unsplash.com/photo-1706275399494-fb26bbc5da63?w=800&h=800&fit=crop&auto=format&q=80",
+    "description": "Dual USB-C PD output, charges laptops and phones simultaneously, digital display, premium aluminium build.",
+    "images": [
+      "https://images.unsplash.com/photo-1706275399494-fb26bbc5da63?w=800&h=800&fit=crop&auto=format&q=80"
+    ]
+  },
+  {
+    "name": "4K Ultra HD Webcam with Auto-Focus",
+    "category": "Electronics",
+    "price": 2199,
+    "mrp": 3299,
+    "rating": 4.1,
+    "reviews": 412,
+    "stock": 12,
+    "tag": "NEW",
+    "image": "https://images.unsplash.com/photo-1715869618915-a7bf6608d4c3?w=800&h=800&fit=crop&auto=format&q=80",
+    "description": "Crystal clear 4K video, built-in noise-cancelling mic, plug-and-play, works with all major video call apps.",
+    "images": [
+      "https://images.unsplash.com/photo-1715869618915-a7bf6608d4c3?w=800&h=800&fit=crop&auto=format&q=80"
+    ]
+  },
+  {
+    "name": "Men's Slim Fit Cotton Casual Shirt",
+    "category": "Fashion",
+    "price": 699,
+    "mrp": 1499,
+    "rating": 4.0,
+    "reviews": 3011,
+    "stock": 60,
+    "tag": "SALE",
+    "image": "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=800&h=800&fit=crop&auto=format&q=80",
+    "description": "100% breathable cotton, machine washable, available in multiple colors, perfect for office and casual outings.",
+    "images": [
+      "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=800&h=800&fit=crop&auto=format&q=80"
+    ]
+  },
+  {
+    "name": "Women's Ethnic Printed A-Line Kurta",
+    "category": "Fashion",
+    "price": 899,
+    "mrp": 1999,
+    "rating": 4.3,
+    "reviews": 2765,
+    "stock": 35,
+    "tag": "BESTSELLER",
+    "image": "https://images.unsplash.com/photo-1743229995505-d6374996df1c?w=800&h=800&fit=crop&auto=format&q=80",
+    "description": "Soft rayon fabric with vibrant traditional prints, relaxed A-line fit, hand-wash recommended.",
+    "images": [
+      "https://images.unsplash.com/photo-1743229995505-d6374996df1c?w=800&h=800&fit=crop&auto=format&q=80"
+    ]
+  },
+  {
+    "name": "Running Shoes — Lightweight Mesh Sneakers",
+    "category": "Fashion",
+    "price": 1599,
+    "mrp": 2999,
+    "rating": 4.4,
+    "reviews": 5210,
+    "stock": 50,
+    "tag": "",
+    "image": "https://images.unsplash.com/photo-1615743472612-93b21e520fad?w=800&h=800&fit=crop&auto=format&q=80",
+    "description": "Breathable mesh upper, cushioned EVA sole, anti-skid grip — built for daily runs and gym sessions.",
+    "images": [
+      "https://images.unsplash.com/photo-1615743472612-93b21e520fad?w=800&h=800&fit=crop&auto=format&q=80"
+    ]
+  },
+  {
+    "name": "Leather Wallet with RFID Protection",
+    "category": "Fashion",
+    "price": 499,
+    "mrp": 999,
+    "rating": 4.2,
+    "reviews": 1876,
+    "stock": 70,
+    "tag": "",
+    "image": "https://images.unsplash.com/photo-1512415073221-64c70eee25bc?w=800&h=800&fit=crop&auto=format&q=80",
+    "description": "Genuine leather, 8 card slots, RFID-blocking technology, slim profile that fits comfortably in any pocket.",
+    "images": [
+      "https://images.unsplash.com/photo-1512415073221-64c70eee25bc?w=800&h=800&fit=crop&auto=format&q=80"
+    ]
+  },
+  {
+    "name": "Non-Stick Cookware Set (5 Pieces)",
+    "category": "Home & Kitchen",
+    "price": 1899,
+    "mrp": 3799,
+    "rating": 4.5,
+    "reviews": 1240,
+    "stock": 18,
+    "tag": "SALE",
+    "image": "https://images.unsplash.com/photo-1584990347193-6bebebfeaeee?w=800&h=800&fit=crop&auto=format&q=80",
+    "description": "Induction-friendly, PFOA-free coating, includes kadhai, tawa, and 3 pans with lids. Easy to clean.",
+    "images": [
+      "https://images.unsplash.com/photo-1584990347193-6bebebfeaeee?w=800&h=800&fit=crop&auto=format&q=80"
+    ]
+  },
+  {
+    "name": "Memory Foam Pillow (Set of 2)",
+    "category": "Home & Kitchen",
+    "price": 799,
+    "mrp": 1599,
+    "rating": 4.3,
+    "reviews": 934,
+    "stock": 45,
+    "tag": "",
+    "image": "https://images.unsplash.com/photo-1691207699465-603a8be4f7e3?w=800&h=800&fit=crop&auto=format&q=80",
+    "description": "Orthopedic cervical support, breathable cover, hypoallergenic — helps relieve neck and shoulder pain.",
+    "images": [
+      "https://images.unsplash.com/photo-1691207699465-603a8be4f7e3?w=800&h=800&fit=crop&auto=format&q=80"
+    ]
+  },
+  {
+    "name": "LED Smart Bulb (Wi-Fi, Multicolor)",
+    "category": "Home & Kitchen",
+    "price": 399,
+    "mrp": 799,
+    "rating": 4.1,
+    "reviews": 2107,
+    "stock": 100,
+    "tag": "NEW",
+    "image": "https://images.unsplash.com/photo-1674659719067-8735479ba10c?w=800&h=800&fit=crop&auto=format&q=80",
+    "description": "16 million colors, app & voice control, works with Alexa and Google Home, schedule your lighting easily.",
+    "images": [
+      "https://images.unsplash.com/photo-1674659719067-8735479ba10c?w=800&h=800&fit=crop&auto=format&q=80"
+    ]
+  },
+  {
+    "name": "Stainless Steel Insulated Water Bottle 1L",
+    "category": "Home & Kitchen",
+    "price": 549,
+    "mrp": 999,
+    "rating": 4.6,
+    "reviews": 3450,
+    "stock": 80,
+    "tag": "BESTSELLER",
+    "image": "https://images.unsplash.com/photo-1544003484-3cd181d17917?w=800&h=800&fit=crop&auto=format&q=80",
+    "description": "Keeps drinks cold for 24 hours and hot for 12 hours, leak-proof lid, BPA-free, perfect for travel and gym.",
+    "images": [
+      "https://images.unsplash.com/photo-1544003484-3cd181d17917?w=800&h=800&fit=crop&auto=format&q=80"
+    ]
+  },
+  {
+    "name": "Vitamin C Brightening Face Serum",
+    "category": "Beauty",
+    "price": 449,
+    "mrp": 899,
+    "rating": 4.3,
+    "reviews": 2890,
+    "stock": 55,
+    "tag": "SALE",
+    "image": "https://images.unsplash.com/photo-1713768704571-6aeb0d0e5105?w=800&h=800&fit=crop&auto=format&q=80",
+    "description": "20% Vitamin C with Hyaluronic Acid, reduces dark spots and boosts radiance, suitable for all skin types.",
+    "images": [
+      "https://images.unsplash.com/photo-1713768704571-6aeb0d0e5105?w=800&h=800&fit=crop&auto=format&q=80"
+    ]
+  },
+  {
+    "name": "Herbal Shampoo & Conditioner Combo",
+    "category": "Beauty",
+    "price": 399,
+    "mrp": 699,
+    "rating": 4.0,
+    "reviews": 1560,
+    "stock": 65,
+    "tag": "",
+    "image": "https://images.unsplash.com/photo-1701992678962-41703126549c?w=800&h=800&fit=crop&auto=format&q=80",
+    "description": "Sulfate-free formula with argan oil, strengthens hair and reduces frizz, suitable for daily use.",
+    "images": [
+      "https://images.unsplash.com/photo-1701992678962-41703126549c?w=800&h=800&fit=crop&auto=format&q=80"
+    ]
+  },
+  {
+    "name": "Matte Lipstick Set (6 Shades)",
+    "category": "Beauty",
+    "price": 599,
+    "mrp": 1199,
+    "rating": 4.4,
+    "reviews": 2201,
+    "stock": 38,
+    "tag": "BESTSELLER",
+    "image": "https://images.unsplash.com/photo-1571646034647-52e6ea84b28c?w=800&h=800&fit=crop&auto=format&q=80",
+    "description": "Long-lasting, transfer-proof, enriched with vitamin E — a versatile shade range for every occasion.",
+    "images": [
+      "https://images.unsplash.com/photo-1571646034647-52e6ea84b28c?w=800&h=800&fit=crop&auto=format&q=80"
+    ]
+  },
+  {
+    "name": "Yoga Mat with Carry Strap (6mm)",
+    "category": "Sports",
+    "price": 649,
+    "mrp": 1299,
+    "rating": 4.5,
+    "reviews": 1789,
+    "stock": 42,
+    "tag": "",
+    "image": "https://images.unsplash.com/photo-1646239646963-b0b9be56d6b5?w=800&h=800&fit=crop&auto=format&q=80",
+    "description": "Non-slip textured surface, extra cushioning for joints, eco-friendly TPE material, lightweight and portable.",
+    "images": [
+      "https://images.unsplash.com/photo-1646239646963-b0b9be56d6b5?w=800&h=800&fit=crop&auto=format&q=80"
+    ]
+  },
+  {
+    "name": "Adjustable Dumbbell Set 2x5kg",
+    "category": "Sports",
+    "price": 1499,
+    "mrp": 2499,
+    "rating": 4.2,
+    "reviews": 645,
+    "stock": 20,
+    "tag": "NEW",
+    "image": "https://images.unsplash.com/photo-1603077492340-e6e62b2a688b?w=800&h=800&fit=crop&auto=format&q=80",
+    "description": "Cast iron core with rubber coating, adjustable plates, ideal for home strength training routines.",
+    "images": [
+      "https://images.unsplash.com/photo-1603077492340-e6e62b2a688b?w=800&h=800&fit=crop&auto=format&q=80"
+    ]
+  },
+  {
+    "name": "Cricket Kit Bag with Bat & Accessories",
+    "category": "Sports",
+    "price": 2299,
+    "mrp": 3999,
+    "rating": 4.1,
+    "reviews": 388,
+    "stock": 14,
+    "tag": "SALE",
+    "image": "https://images.unsplash.com/photo-1758791184255-411236a49346?w=800&h=800&fit=crop&auto=format&q=80",
+    "description": "Kashmir willow bat, padded kit bag, includes gloves and stumps — great starter set for young players.",
+    "images": [
+      "https://images.unsplash.com/photo-1758791184255-411236a49346?w=800&h=800&fit=crop&auto=format&q=80"
+    ]
+  },
+  {
+    "name": "Bestselling Fiction Novel — Paperback",
+    "category": "Books",
+    "price": 299,
+    "mrp": 499,
+    "rating": 4.7,
+    "reviews": 6120,
+    "stock": 90,
+    "tag": "BESTSELLER",
+    "image": "https://images.unsplash.com/photo-1543278418-7028dd55b221?w=800&h=800&fit=crop&auto=format&q=80",
+    "description": "A gripping page-turner loved by readers everywhere. Includes author notes and reading-group questions.",
+    "images": [
+      "https://images.unsplash.com/photo-1543278418-7028dd55b221?w=800&h=800&fit=crop&auto=format&q=80"
+    ]
+  },
+  {
+    "name": "Productivity & Habit Building Guide",
+    "category": "Books",
+    "price": 349,
+    "mrp": 599,
+    "rating": 4.4,
+    "reviews": 2043,
+    "stock": 55,
+    "tag": "",
+    "image": "https://images.unsplash.com/photo-1692158961562-cb06d93fb63c?w=800&h=800&fit=crop&auto=format&q=80",
+    "description": "Practical frameworks for building lasting habits, backed by research, with worksheets and daily trackers.",
+    "images": [
+      "https://images.unsplash.com/photo-1692158961562-cb06d93fb63c?w=800&h=800&fit=crop&auto=format&q=80"
+    ]
+  }
+]

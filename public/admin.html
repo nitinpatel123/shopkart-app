@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Shopkart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body{background:var(--bg-alt);}
+
+  .adm-top{background:var(--ink);border-bottom:3px solid var(--saffron);padding:14px 0;position:sticky;top:0;z-index:30;}
+  .adm-top .container{display:flex;align-items:center;justify-content:space-between;}
+  .adm-logo{color:#fff;font-family:'Poppins',sans-serif;font-size:20px;font-weight:800;display:flex;align-items:center;gap:10px;letter-spacing:-0.02em;}
+  .adm-logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--magenta),var(--saffron));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 10px rgba(255,61,127,.35);}
+  .adm-logo-mark svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2;}
+  .adm-logo em{color:var(--saffron);font-style:normal;}
+  .adm-badge{background:rgba(255,166,48,.18);color:var(--saffron);font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:20px;letter-spacing:.04em;text-transform:uppercase;margin-left:4px;border:1px solid rgba(255,166,48,.3);}
+  .adm-back{color:#B8BCC8;font-size:13px;font-weight:600;transition:color .15s;}
+  .adm-back:hover{color:#fff;}
+
+  .adm-wrap{max-width:1160px;margin:0 auto;padding:32px 20px 60px;}
+  .adm-gate{max-width:420px;margin:80px auto;background:#fff;border-radius:var(--radius);padding:36px;text-align:center;box-shadow:var(--shadow-lg);}
+
+  .adm-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:28px;}
+  .adm-card{background:#fff;border-radius:14px;padding:18px;box-shadow:var(--shadow);border:1px solid var(--line);transition:transform .2s var(--ease),box-shadow .2s var(--ease);animation:cardIn .4s var(--ease) backwards;position:relative;overflow:hidden;}
+  .adm-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+  .adm-card .icon-badge{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;}
+  .adm-card .icon-badge svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2;}
+  .adm-card.c-products .icon-badge{background:linear-gradient(135deg,#5C1F6B,#2B1854);}
+  .adm-card.c-orders .icon-badge{background:linear-gradient(135deg,var(--magenta),var(--magenta-dark));}
+  .adm-card.c-customers .icon-badge{background:linear-gradient(135deg,var(--teal),var(--teal-dark));}
+  .adm-card.c-revenue .icon-badge{background:linear-gradient(135deg,var(--saffron),var(--saffron-dark));}
+  .adm-card.c-lowstock .icon-badge{background:linear-gradient(135deg,#E5484D,#B91C4C);}
+  .adm-card .num{font-size:25px;font-weight:800;font-family:'Poppins',sans-serif;color:var(--ink);}
+  .adm-card .lbl{font-size:12px;color:var(--ink-soft);margin-top:2px;font-weight:600;}
+
+  .adm-tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap;}
+  .adm-tab{padding:10px 20px;font-size:13.5px;font-weight:700;color:var(--ink-soft);border-radius:20px;border:1.5px solid var(--line);background:#fff;transition:all .18s var(--ease);}
+  .adm-tab:hover{border-color:var(--ink);color:var(--ink);}
+  .adm-tab.active{color:#fff;background:var(--ink);border-color:var(--ink);box-shadow:0 4px 12px rgba(24,15,46,.25);}
+
+  .adm-panel{background:#fff;border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line);padding:24px;animation:fadeUp .3s var(--ease);}
+  .adm-panel h3{font-size:16px;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+  .adm-panel h3::before{content:"";width:4px;height:16px;background:linear-gradient(180deg,var(--magenta),var(--saffron));border-radius:3px;}
+
+  table.adm-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px;}
+  .adm-table th{text-align:left;padding:10px;color:var(--ink-soft);font-size:11px;text-transform:uppercase;letter-spacing:.04em;font-weight:700;border-bottom:2px solid var(--line);background:var(--bg-alt);}
+  .adm-table th:first-child{border-radius:8px 0 0 8px;}
+  .adm-table th:last-child{border-radius:0 8px 8px 0;}
+  .adm-table td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle;}
+  .adm-table tr:hover td{background:var(--bg-alt);}
+  .adm-table img{width:36px;height:36px;object-fit:cover;border-radius:8px;border:1px solid var(--line);}
+
+  /* Tables have more columns than a phone screen can fit — instead of relying
+     on page-level horizontal scroll (which is disabled site-wide to stop
+     accidental sideways scrolling), each table gets its own scroll box, the
+     way real e-commerce admin dashboards (Amazon Seller, Flipkart Seller,
+     Shopify) handle wide data tables on mobile. First column stays pinned
+     so you always know which row you're looking at while scrolling. */
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;position:relative;}
+  .table-scroll::-webkit-scrollbar{height:6px;}
+  .table-scroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px;}
+  .adm-table th:first-child,.adm-table td:first-child{position:sticky;left:0;background:#fff;z-index:1;}
+  .adm-table th:first-child{background:var(--bg-alt);}
+  .adm-table tr:hover td:first-child{background:var(--bg-alt);}
+  /* subtle right-edge shadow hints that there's more to scroll to */
+  .table-scroll::after{content:"";position:absolute;top:0;right:0;bottom:0;width:22px;background:linear-gradient(90deg,transparent,rgba(24,15,46,.07));pointer-events:none;}
+
+  .adm-input,.adm-select{width:100%;padding:9px 12px;border:1.5px solid var(--line);border-radius:9px;font-size:13px;font-family:inherit;transition:border-color .15s,box-shadow .15s;}
+  .adm-input:focus,.adm-select:focus{outline:none;border-color:var(--magenta);box-shadow:0 0 0 3px rgba(255,61,127,.12);}
+  .adm-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px;background:var(--bg-alt);padding:16px;border-radius:12px;}
+  .adm-form-grid label{font-size:11px;color:var(--ink-soft);display:block;margin-bottom:5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;}
+
+  .pill{font-size:11px;font-weight:700;padding:4px 11px;border-radius:20px;display:inline-block;}
+  .pill.processing{background:#FFF3D6;color:#9A6B00;}
+  .pill.shipped{background:#DCEBFF;color:#1156B0;}
+  .pill.out_for_delivery{background:#E4DCFF;color:#5B2FBF;}
+  .pill.delivered{background:#D9F2E3;color:#146C3C;}
+  .pill.cancelled{background:#FBDCD8;color:#A32E22;}
+
+  .icon-btn{padding:7px 14px;font-size:12px;font-weight:700;border-radius:8px;}
+  .msg{font-size:13px;padding:10px 12px;border-radius:8px;margin-bottom:14px;}
+  .msg.err{background:#FBDCD8;color:#A32E22;}
+  .msg.ok{background:#D9F2E3;color:#146C3C;}
+
+  @media (max-width:640px){
+    .adm-wrap{padding:18px 14px 50px;}
+    .adm-form-grid{grid-template-columns:1fr;}
+    .adm-panel{padding:16px;}
+    .adm-cards{grid-template-columns:repeat(2,1fr);gap:10px;}
+    .adm-card{padding:14px;}
+    .adm-card .num{font-size:20px;}
+    .adm-tabs{gap:6px;}
+    .adm-tab{padding:9px 15px;font-size:12.5px;flex:1;text-align:center;}
+    .adm-table th,.adm-table td{padding:9px 8px;font-size:12.5px;}
+    .icon-btn{padding:8px 12px;font-size:11.5px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="adm-top">
+  <div class="container">
+    <div class="adm-logo">
+      <span class="adm-logo-mark"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
+      Shopkart <em>Admin</em>
+      <span class="adm-badge">Dashboard</span>
+    </div>
+    <a href="index.html" class="adm-back">&larr; Back to store</a>
+  </div>
+</div>
+
+<div id="gate" class="adm-gate" style="display:none;">
+  <h2 style="font-size:20px;margin-bottom:10px;">Admin access required</h2>
+  <p style="color:var(--ink-soft);font-size:14px;margin-bottom:18px;">Log in with an admin account on the main site first, then come back here.</p>
+  <a href="index.html" class="btn btn-primary" style="display:inline-block;padding:10px 20px;">Go to login</a>
+</div>
+
+<div id="adminApp" class="adm-wrap" style="display:none;">
+  <div class="adm-cards" id="statCards"></div>
+
+  <div class="adm-tabs">
+    <button class="adm-tab active" data-tab="products">Products</button>
+    <button class="adm-tab" data-tab="orders">Orders</button>
+    <button class="adm-tab" data-tab="coupons">Coupons</button>
+  </div>
+
+  <div id="tab-products" class="adm-panel"></div>
+  <div id="tab-orders" class="adm-panel" style="display:none;"></div>
+  <div id="tab-coupons" class="adm-panel" style="display:none;"></div>
+</div>
+
+<script>
+const token = localStorage.getItem('sk_token');
+const user = JSON.parse(localStorage.getItem('sk_user') || 'null');
+
+async function api(path, opts = {}) {
+  const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, ...(opts.headers || {}) };
+  const res = await fetch('/api' + path, { ...opts, headers });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'Something went wrong');
+  return data;
+}
+
+if (!token || !user || !user.isAdmin) {
+  document.getElementById('gate').style.display = 'block';
+} else {
+  document.getElementById('adminApp').style.display = 'block';
+  initAdmin();
+}
+
+async function initAdmin() {
+  document.querySelectorAll('.adm-tab').forEach((t) => {
+    t.onclick = () => {
+      document.querySelectorAll('.adm-tab').forEach((x) => x.classList.remove('active'));
+      t.classList.add('active');
+      ['products', 'orders', 'coupons'].forEach((k) => {
+        document.getElementById('tab-' + k).style.display = k === t.dataset.tab ? 'block' : 'none';
+      });
+    };
+  });
+  await loadStats();
+  await loadProducts();
+  await loadOrders();
+  await loadCoupons();
+}
+
+async function loadStats() {
+  try {
+    const s = await api('/admin/stats');
+    document.getElementById('statCards').innerHTML = `
+      <div class="adm-card c-products" style="animation-delay:0ms;">
+        <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg></span>
+        <div class="num">${s.productCount}</div><div class="lbl">Products</div>
+      </div>
+      <div class="adm-card c-orders" style="animation-delay:60ms;">
+        <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 7h13v9H3zM16 10h3l2 3v3h-5z"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg></span>
+        <div class="num">${s.orderCount}</div><div class="lbl">Orders</div>
+      </div>
+      <div class="adm-card c-customers" style="animation-delay:120ms;">
+        <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg></span>
+        <div class="num">${s.userCount}</div><div class="lbl">Customers</div>
+      </div>
+      <div class="adm-card c-revenue" style="animation-delay:180ms;">
+        <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+        <div class="num">₹${s.revenue.toLocaleString('en-IN')}</div><div class="lbl">Revenue</div>
+      </div>
+      <div class="adm-card c-lowstock" style="animation-delay:240ms;">
+        <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg></span>
+        <div class="num" style="color:${s.lowStock ? 'var(--red)' : 'var(--ink)'};">${s.lowStock}</div><div class="lbl">Low stock (&le;5)</div>
+      </div>`;
+  } catch (e) { console.error(e); }
+}
+
+/* ============================= PRODUCTS ============================= */
+let editingProductId = null;
+async function loadProducts() {
+  const panel = document.getElementById('tab-products');
+  panel.innerHTML = `<p>Loading…</p>`;
+  try {
+    const { products } = await api('/admin/products');
+    panel.innerHTML = `
+      <h3 id="prodFormHeading">Add product</h3>
+      <div id="prodMsg"></div>
+      <form id="prodForm">
+        <div class="adm-form-grid">
+          <div><label>Name</label><input class="adm-input" name="name" required></div>
+          <div><label>Category</label><input class="adm-input" name="category" required></div>
+          <div><label>Price (₹)</label><input class="adm-input" name="price" type="number" required></div>
+          <div><label>MRP (₹)</label><input class="adm-input" name="mrp" type="number" required></div>
+          <div><label>Stock</label><input class="adm-input" name="stock" type="number" value="10"></div>
+          <div><label>Tag</label><input class="adm-input" name="tag" placeholder="NEW / SALE / BESTSELLER"></div>
+          <div style="grid-column:1/-1;"><label>Image URL</label><input class="adm-input" name="image" placeholder="https://..."></div>
+          <div style="grid-column:1/-1;"><label>Description</label><input class="adm-input" name="description"></div>
+        </div>
+        <button class="btn btn-primary icon-btn" type="submit" id="prodSubmitBtn">Add product</button>
+        <button class="btn btn-outline icon-btn" type="button" id="prodCancelBtn" style="display:none;margin-left:8px;">Cancel edit</button>
+      </form>
+      <h3 style="margin-top:26px;">All products (${products.length})</h3>
+      <div class="table-scroll">
+      <table class="adm-table">
+        <thead><tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+        <tbody>
+          ${products.map((p) => `
+            <tr data-id="${p.id}">
+              <td><img src="${p.image}" alt=""></td>
+              <td>${p.name}</td>
+              <td>${p.category}</td>
+              <td>₹${p.price}</td>
+              <td><input class="adm-input stock-input" style="width:70px;" type="number" value="${p.stock}"></td>
+              <td style="white-space:nowrap;">
+                <button class="btn btn-outline icon-btn save-stock">Save stock</button>
+                <button class="btn btn-outline icon-btn edit-prod">Edit</button>
+                <button class="btn btn-outline icon-btn del-prod" style="color:var(--red);border-color:var(--red);">Delete</button>
+              </td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+      </div>`;
+
+    const form = document.getElementById('prodForm');
+    const heading = document.getElementById('prodFormHeading');
+    const submitBtn = document.getElementById('prodSubmitBtn');
+    const cancelBtn = document.getElementById('prodCancelBtn');
+
+    function exitEditMode() {
+      editingProductId = null;
+      form.reset();
+      heading.textContent = 'Add product';
+      submitBtn.textContent = 'Add product';
+      cancelBtn.style.display = 'none';
+    }
+    cancelBtn.onclick = exitEditMode;
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const body = Object.fromEntries(fd.entries());
+      body.price = Number(body.price); body.mrp = Number(body.mrp); body.stock = Number(body.stock || 0);
+      try {
+        if (editingProductId) {
+          await api(`/admin/products/${editingProductId}`, { method: 'PUT', body: JSON.stringify(body) });
+          document.getElementById('prodMsg').innerHTML = `<div class="msg ok">Product updated.</div>`;
+        } else {
+          await api('/admin/products', { method: 'POST', body: JSON.stringify(body) });
+          document.getElementById('prodMsg').innerHTML = `<div class="msg ok">Product added.</div>`;
+        }
+        exitEditMode();
+        await loadProducts(); await loadStats();
+      } catch (err) {
+        document.getElementById('prodMsg').innerHTML = `<div class="msg err">${err.message}</div>`;
+      }
+    };
+
+    panel.querySelectorAll('.save-stock').forEach((btn) => {
+      btn.onclick = async () => {
+        const row = btn.closest('tr');
+        const stock = Number(row.querySelector('.stock-input').value);
+        await api(`/admin/products/${row.dataset.id}`, { method: 'PUT', body: JSON.stringify({ stock }) });
+        await loadStats();
+      };
+    });
+    panel.querySelectorAll('.edit-prod').forEach((btn) => {
+      btn.onclick = () => {
+        const row = btn.closest('tr');
+        const p = products.find((x) => x.id === row.dataset.id);
+        if (!p) return;
+        editingProductId = p.id;
+        form.name.value = p.name || '';
+        form.category.value = p.category || '';
+        form.price.value = p.price ?? '';
+        form.mrp.value = p.mrp ?? '';
+        form.stock.value = p.stock ?? 0;
+        form.tag.value = p.tag || '';
+        form.image.value = p.image || '';
+        form.description.value = p.description || '';
+        heading.textContent = `Edit product — ${p.name}`;
+        submitBtn.textContent = 'Update product';
+        cancelBtn.style.display = 'inline-block';
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+    });
+    panel.querySelectorAll('.del-prod').forEach((btn) => {
+      btn.onclick = async () => {
+        const row = btn.closest('tr');
+        if (!confirm('Delete this product?')) return;
+        await api(`/admin/products/${row.dataset.id}`, { method: 'DELETE' });
+        if (editingProductId === row.dataset.id) exitEditMode();
+        await loadProducts(); await loadStats();
+      };
+    });
+  } catch (e) {
+    panel.innerHTML = `<div class="msg err">${e.message}</div>`;
+  }
+}
+
+/* ============================= ORDERS ============================= */
+const STAGES = ['processing', 'shipped', 'out_for_delivery', 'delivered', 'cancelled'];
+async function loadOrders() {
+  const panel = document.getElementById('tab-orders');
+  panel.innerHTML = `<p>Loading…</p>`;
+  try {
+    const { orders } = await api('/admin/orders');
+    panel.innerHTML = `
+      <h3>Recent orders (${orders.length})</h3>
+      <div class="table-scroll">
+      <table class="adm-table">
+        <thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Payment</th><th>Tracking</th><th>Update</th></tr></thead>
+        <tbody>
+          ${orders.map((o) => `
+            <tr data-id="${o.id}">
+              <td style="font-size:11px;">${o.id.slice(-8)}</td>
+              <td>${o.user ? o.user.name : 'Deleted user'}</td>
+              <td>₹${o.total.toLocaleString('en-IN')}</td>
+              <td>${o.paymentMethod === 'cod' ? 'COD' : 'Razorpay'}</td>
+              <td><span class="pill ${o.trackingStatus}">${o.trackingStatus.replace(/_/g, ' ')}</span></td>
+              <td>
+                <select class="adm-select stage-select" style="width:160px;display:inline-block;">
+                  ${STAGES.map((s) => `<option value="${s}" ${s === o.trackingStatus ? 'selected' : ''}>${s.replace(/_/g, ' ')}</option>`).join('')}
+                </select>
+              </td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+      </div>`;
+    panel.querySelectorAll('.stage-select').forEach((sel) => {
+      sel.onchange = async () => {
+        const row = sel.closest('tr');
+        await api(`/admin/orders/${row.dataset.id}/status`, { method: 'PUT', body: JSON.stringify({ trackingStatus: sel.value }) });
+        await loadOrders();
+      };
+    });
+  } catch (e) {
+    panel.innerHTML = `<div class="msg err">${e.message}</div>`;
+  }
+}
+
+/* ============================= COUPONS ============================= */
+async function loadCoupons() {
+  const panel = document.getElementById('tab-coupons');
+  panel.innerHTML = `<p>Loading…</p>`;
+  try {
+    const { coupons } = await api('/admin/coupons');
+    panel.innerHTML = `
+      <h3>Create coupon</h3>
+      <div id="couponMsg"></div>
+      <form id="couponForm">
+        <div class="adm-form-grid">
+          <div><label>Code</label><input class="adm-input" name="code" placeholder="WELCOME10" required></div>
+          <div><label>Type</label>
+            <select class="adm-select" name="type"><option value="percent">Percent (%)</option><option value="flat">Flat (₹)</option></select>
+          </div>
+          <div><label>Value</label><input class="adm-input" name="value" type="number" required></div>
+          <div><label>Min order (₹)</label><input class="adm-input" name="minOrder" type="number" value="0"></div>
+          <div><label>Max discount (₹, percent only)</label><input class="adm-input" name="maxDiscount" type="number"></div>
+        </div>
+        <button class="btn btn-primary icon-btn" type="submit">Create coupon</button>
+      </form>
+      <h3 style="margin-top:26px;">Active coupons (${coupons.length})</h3>
+      <div class="table-scroll">
+      <table class="adm-table">
+        <thead><tr><th>Code</th><th>Type</th><th>Value</th><th>Min order</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          ${coupons.map((c) => `
+            <tr data-id="${c.id}">
+              <td><strong>${c.code}</strong></td>
+              <td>${c.type}</td>
+              <td>${c.type === 'percent' ? c.value + '%' : '₹' + c.value}</td>
+              <td>₹${c.minOrder}</td>
+              <td>${c.active ? 'Active' : 'Disabled'}</td>
+              <td><button class="btn btn-outline icon-btn del-coupon" style="color:var(--red);border-color:var(--red);">Delete</button></td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+      </div>`;
+
+    document.getElementById('couponForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const body = Object.fromEntries(fd.entries());
+      body.value = Number(body.value); body.minOrder = Number(body.minOrder || 0);
+      body.maxDiscount = body.maxDiscount ? Number(body.maxDiscount) : null;
+      try {
+        await api('/admin/coupons', { method: 'POST', body: JSON.stringify(body) });
+        document.getElementById('couponMsg').innerHTML = `<div class="msg ok">Coupon created.</div>`;
+        e.target.reset();
+        await loadCoupons();
+      } catch (err) {
+        document.getElementById('couponMsg').innerHTML = `<div class="msg err">${err.message}</div>`;
+      }
+    };
+    panel.querySelectorAll('.del-coupon').forEach((btn) => {
+      btn.onclick = async () => {
+        const row = btn.closest('tr');
+        if (!confirm('Delete this coupon?')) return;
+        await api(`/admin/coupons/${row.dataset.id}`, { method: 'DELETE' });
+        await loadCoupons();
+      };
+    });
+  } catch (e) {
+    panel.innerHTML = `<div class="msg err">${e.message}</div>`;
+  }
+}
+</script>
+</body>
+</html>

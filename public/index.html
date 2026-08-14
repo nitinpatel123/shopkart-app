@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopkart — Everything, One Place</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- Icon sprite — real vector icons instead of emoji, consistent across every OS/browser -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 10.6a3 3 0 0 0 4.24 4.24M9.3 5.3A9.7 9.7 0 0 1 12 5c6.5 0 10 7 10 7a15.4 15.4 0 0 1-3.05 4.05M6.1 6.1A15.6 15.6 0 0 0 2 12s3.5 7 10 7c1.4 0 2.7-.3 3.9-.8"/></symbol>
+  <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="icon-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.5"/><circle cx="19" cy="21" r="1.5"/><path d="M2.5 3h2.2l2.6 12.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.6L21.5 8H6"/></symbol>
+  <symbol id="icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+  <symbol id="icon-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></symbol>
+  <symbol id="icon-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></symbol>
+  <symbol id="icon-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="14" height="11"/><path d="M15 10h4l3 3v4h-7z"/><circle cx="6" cy="19" r="1.6"/><circle cx="17.5" cy="19" r="1.6"/></symbol>
+  <symbol id="icon-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></symbol>
+  <symbol id="icon-return" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 10 3 4 9 4"/><path d="M3.5 15a9 9 0 1 0 2-9.5L3 10"/></symbol>
+  <symbol id="icon-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5"/></symbol>
+  <symbol id="icon-headset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13a9 9 0 0 1 18 0"/><path d="M21 13v4a2 2 0 0 1-2 2h-1v-6h3z"/><path d="M3 13v4a2 2 0 0 0 2 2h1v-6H3z"/></symbol>
+  <symbol id="icon-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></symbol>
+  <symbol id="icon-smartphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></symbol>
+  <symbol id="icon-cash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><line x1="6" y1="9" x2="6" y2="9.01"/><line x1="18" y1="15" x2="18" y2="15.01"/></symbol>
+  <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="icon-send" viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></symbol>
+  <symbol id="icon-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+  <symbol id="icon-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1.2 12.2a2 2 0 0 1-2 1.8H6.8a2 2 0 0 1-2-1.8L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="icon-heart" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+  <symbol id="icon-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 12.3 12.3 20.6a2 2 0 0 1-2.8 0l-7.1-7.1a2 2 0 0 1 0-2.8L10.7 2.4 20.6 3l.6 9.3z"/><circle cx="16" cy="8" r="1.5"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="container">
+    <span><svg class="icon-inline"><use href="#icon-truck"/></svg>Free delivery over ₹499 · Easy 7-day returns</span>
+    <span><svg class="icon-inline"><use href="#icon-pin"/></svg>Delivering to India</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-row">
+    <a class="logo" href="/">
+      <div class="logo-mark"><svg class="icon"><use href="#icon-bag"/></svg></div>
+      <div class="logo-text">Shop<em>kart</em></div>
+    </a>
+
+    <div class="search-wrap">
+      <form class="search-box" autocomplete="off" onsubmit="return false;">
+        <input type="text" style="position:absolute;opacity:0;height:0;width:0;pointer-events:none;" tabindex="-1" aria-hidden="true">
+        <div class="search-cat-wrap">
+          <select id="searchCategory" autocomplete="off"><option value="all">All</option></select>
+        </div>
+        <input id="searchInput" type="text" name="q" placeholder="Search for products, brands and more" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="searchbox" aria-expanded="false" aria-autocomplete="list" aria-controls="searchSuggest">
+        <button id="searchBtn" type="button" aria-label="Search"><svg class="icon"><use href="#icon-search"/></svg></button>
+      </form>
+      <div class="search-suggest" id="searchSuggest" role="listbox"></div>
+    </div>
+
+    <div class="header-actions">
+      <button class="header-icon-btn" id="wishlistBtn">
+        <span class="icon-wrap"><svg class="icon"><use href="#icon-heart"/></svg><span class="badge-count" id="wishlistCount" style="display:none;">0</span></span>
+        <span class="header-icon-label">Wishlist</span>
+      </button>
+      <button class="header-icon-btn" id="cartBtn">
+        <span class="icon-wrap"><svg class="icon"><use href="#icon-cart"/></svg><span class="badge-count" id="cartCount" style="display:none;">0</span></span>
+        <span class="header-icon-label">Cart</span>
+      </button>
+      <button class="header-icon-btn" id="ordersBtn">
+        <span class="icon-wrap"><svg class="icon"><use href="#icon-package"/></svg></span>
+        <span class="header-icon-label">Orders</span>
+      </button>
+      <div class="account-wrap">
+        <button class="header-icon-btn" id="accountBtn">
+          <span class="icon-wrap"><svg class="icon"><use href="#icon-user"/></svg></span>
+          <span class="header-icon-label" id="accountLabel">Login <svg class="icon-chevron"><use href="#icon-chevron-down"/></svg></span>
+        </button>
+        <div class="account-dropdown" id="accountDropdown"></div>
+      </div>
+    </div>
+  </div>
+  <nav class="cat-nav"><div class="container" id="catNav"></div></nav>
+</header>
+
+<section class="hero" id="heroSection">
+  <div class="container">
+    <div class="hero-text">
+      <span class="hero-eyebrow">BIG SAVINGS DAYS</span>
+      <h1>Everything, at the <span>best price</span> — only on Shopkart.</h1>
+      <p>Electronics, fashion, home & beauty — all in one place, with verified sellers and fast delivery.</p>
+      <a class="hero-cta" href="#shopGrid">Shop Now →</a>
+      <div class="hero-stats">
+        <div><b>50L+</b><span>Happy customers</span></div>
+        <div><b>12,000+</b><span>Products</span></div>
+        <div><b>4.6★</b><span>Average rating</span></div>
+      </div>
+    </div>
+    <div class="hero-slider" id="heroSlider">
+      <div class="hero-slider-viewport">
+        <div class="hero-slider-track" id="heroSliderTrack"></div>
+      </div>
+      <button class="hero-slider-arrow prev" id="heroSlidePrev" aria-label="Previous product">‹</button>
+      <button class="hero-slider-arrow next" id="heroSlideNext" aria-label="Next product">›</button>
+      <div class="hero-slider-dots" id="heroSliderDots"></div>
+    </div>
+  </div>
+</section>
+
+<main class="container section" id="shopGrid">
+  <div class="section-head">
+    <div>
+      <h2 id="gridTitle">All Products</h2>
+      <p id="gridSubtitle">Loading catalog…</p>
+    </div>
+    <div class="toolbar">
+      <select id="sortSelect">
+        <option value="relevance">Sort: Relevance</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Avg. Rating</option>
+        <option value="discount">Discount</option>
+      </select>
+      <select id="priceFilter">
+        <option value="all">Any Price</option>
+        <option value="0-500">Under ₹500</option>
+        <option value="500-1500">₹500 - ₹1500</option>
+        <option value="1500-5000">₹1500 - ₹5000</option>
+        <option value="5000-999999">₹5000+</option>
+      </select>
+    </div>
+  </div>
+  <div id="amazonLinkBar" style="display:none;"></div>
+  <div class="grid" id="productGrid"></div>
+</main>
+
+<section class="trust-strip">
+  <div class="container">
+    <div class="trust-item"><span class="icon-badge"><svg class="icon"><use href="#icon-truck"/></svg></span><div><b>Free Delivery</b>On orders over ₹499</div></div>
+    <div class="trust-item"><span class="icon-badge"><svg class="icon"><use href="#icon-return"/></svg></span><div><b>Easy Returns</b>7-day return policy</div></div>
+    <div class="trust-item"><span class="icon-badge"><svg class="icon"><use href="#icon-lock"/></svg></span><div><b>Secure Payment</b>Powered by Razorpay</div></div>
+    <div class="trust-item"><span class="icon-badge"><svg class="icon"><use href="#icon-headset"/></svg></span><div><b>24x7 Support</b>Chat with us anytime</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo"><span class="footer-logo-mark"><svg viewBox="0 0 24 24"><use href="#icon-bag"/></svg></span>Shop<em>kart</em></div>
+        <p>Everything, at the best price — electronics, fashion, home essentials, beauty, sports gear and books, all from one trusted marketplace.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/ur.nitin_01?igsh=ZDdwMmZyMGN1eTA0" target="_blank" rel="noopener" aria-label="Instagram" class="footer-social-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </a>
+          <a href="https://x.com" target="_blank" rel="noopener" aria-label="Twitter / X" class="footer-social-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4L4 20"/></svg>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="footer-social-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9h3V6h-3a3 3 0 0 0-3 3v2H8v3h3v6h3v-6h3l1-3h-4V9a1 1 0 0 1 1-1Z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Shopkart</h4>
+          <a href="about.html"><svg class="icon-inline"><use href="#icon-bag"/></svg>About Us</a>
+          <a href="#" onclick="showInfo('careers');return false;"><svg class="icon-inline"><use href="#icon-user"/></svg>Careers</a>
+          <a href="#" onclick="showInfo('press');return false;"><svg class="icon-inline"><use href="#icon-tag"/></svg>Press</a>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <a href="#" id="footTrackOrder"><svg class="icon-inline"><use href="#icon-truck"/></svg>Track Order</a>
+          <a href="#" onclick="showInfo('returns');return false;"><svg class="icon-inline"><use href="#icon-return"/></svg>Returns & Refunds</a>
+          <a href="#" onclick="showInfo('shipping');return false;"><svg class="icon-inline"><use href="#icon-package"/></svg>Shipping Info</a>
+        </div>
+        <div class="footer-col">
+          <h4>Policies</h4>
+          <a href="#" onclick="showInfo('terms');return false;"><svg class="icon-inline"><use href="#icon-check"/></svg>Terms of Use</a>
+          <a href="#" onclick="showInfo('privacy');return false;"><svg class="icon-inline"><use href="#icon-lock"/></svg>Privacy Policy</a>
+          <a href="#" onclick="showInfo('seller');return false;"><svg class="icon-inline"><use href="#icon-card"/></svg>Seller Policy</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Shopkart. Independent storefront — not affiliated with Amazon.</div>
+  </div>
+</footer>
+
+<!-- Info Modal (Careers, Press, Policies, etc.) -->
+<div class="overlay" id="infoOverlay">
+  <div class="modal info-modal" style="max-width:640px;">
+    <button class="modal-close" onclick="closeInfo()"><svg class="icon"><use href="#icon-close"/></svg></button>
+    <div id="infoHead" class="info-head"></div>
+    <div id="infoContent" class="info-body"></div>
+  </div>
+</div>
+
+<!-- Auth Modal -->
+<div class="overlay" id="authOverlay">
+  <div class="modal" style="max-width:380px;">
+    <button class="modal-close" onclick="closeAuth()"><svg class="icon"><use href="#icon-close"/></svg></button>
+    <div style="padding:32px;">
+      <h2 id="authTitle" style="font-size:20px;margin-bottom:18px;">Login</h2>
+      <div class="form-row" id="authNameRow" style="display:none;"><label>Full Name</label><input id="authName"></div>
+      <div class="form-row"><label>Email</label><input id="authEmail" type="email"></div>
+<div class="form-row"><label>Password</label>
+  <div style="position:relative;">
+    <input id="authPassword" type="password" minlength="8" autocomplete="current-password" style="padding-right:40px;">
+    <button type="button" onclick="togglePasswordVisibility('authPassword', this)" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--ink-soft);display:flex;">
+      <svg class="icon" style="width:18px;height:18px;"><use href="#icon-eye"/></svg>
+    </button>
+  </div>
+  <small id="authPwHint" style="display:none;color:var(--ink-soft);font-size:11.5px;margin-top:4px;">At least 8 characters, with an uppercase letter, a lowercase letter, and a number.</small>
+</div>      <div id="authError" style="color:#D6482B;font-size:12.5px;margin-bottom:10px;display:none;"></div>
+      <div id="authOkMsg" style="color:#146C3C;font-size:12.5px;margin-bottom:10px;display:none;background:#D9F2E3;padding:8px 10px;border-radius:6px;"></div>
+      <button class="btn btn-primary" style="width:100%;padding:12px;" id="authSubmit">Login</button>
+      <p id="forgotPwRow" style="text-align:center;margin-top:10px;font-size:12.5px;">
+        <a href="#" id="forgotPwLink" style="color:var(--ink-soft);">Forgot password?</a>
+      </p>
+      <p style="text-align:center;margin-top:14px;font-size:12.8px;color:var(--ink-soft);">
+        <span id="authSwitchText">New here?</span>
+        <a href="#" id="authSwitchLink" style="font-weight:700;color:var(--ink);">Create an account</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Product Detail Modal -->
+<div class="overlay" id="pdOverlay">
+  <div class="modal" id="pdModal"><button class="modal-close" onclick="closeProductModal()"><svg class="icon"><use href="#icon-close"/></svg></button><div class="pd-grid" id="pdContent"></div></div>
+</div>
+
+<!-- Cart Drawer -->
+<div class="drawer-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head"><h3>Your Cart</h3><button class="modal-close" onclick="closeCart()"><svg class="icon"><use href="#icon-close"/></svg></button></div>
+  <div class="cart-items" id="cartItemsWrap"></div>
+  <div class="cart-foot" id="cartFoot"></div>
+</div>
+
+<!-- Wishlist Drawer -->
+<div class="drawer-overlay" id="wishlistOverlay" onclick="closeWishlist()"></div>
+<div class="cart-drawer" id="wishlistDrawer">
+  <div class="cart-head"><h3>Your Wishlist</h3><button class="modal-close" onclick="closeWishlist()"><svg class="icon"><use href="#icon-close"/></svg></button></div>
+  <div class="cart-items" id="wishlistItemsWrap"></div>
+</div>
+
+<!-- Checkout Modal -->
+<div class="overlay" id="checkoutOverlay">
+  <div class="modal" id="checkoutModal" style="max-width:820px;"><button class="modal-close" onclick="closeCheckout()"><svg class="icon"><use href="#icon-close"/></svg></button><div id="checkoutContent"></div></div>
+</div>
+
+<!-- Orders Modal -->
+<div class="overlay" id="ordersOverlay">
+  <div class="modal" style="max-width:700px;"><button class="modal-close" onclick="closeOrders()"><svg class="icon"><use href="#icon-close"/></svg></button><div id="ordersContent" style="padding:30px;"></div></div>
+</div>
+
+<!-- Chatbot -->
+<button class="chat-launcher" id="chatLauncher"><svg class="icon"><use href="#icon-chat"/></svg><span class="badge-count" id="chatBadge" style="display:none;">1</span></button>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">
+    <span class="dot"></span>
+    <div><strong>Shopkart Assistant</strong><small>Typically replies instantly</small></div>
+    <button class="chat-close" onclick="toggleChat(false)"><svg class="icon"><use href="#icon-close"/></svg></button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-input-row">
+    <input id="chatInput" type="text" placeholder="Type your message...">
+    <button class="chat-send" id="chatSend"><svg class="icon"><use href="#icon-send"/></svg></button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

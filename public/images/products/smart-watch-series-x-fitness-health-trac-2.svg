@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="g11" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#180F2E"/>
+      <stop offset="100%" stop-color="#4A1F63"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#g11)"/>
+  <circle cx="500" cy="90" r="130" fill="#ffffff" opacity="0.06"/>
+  <circle cx="70" cy="530" r="100" fill="#ffffff" opacity="0.05"/>
+  <g transform="translate(240,150) scale(5)" stroke="#ffffff" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+    <rect x="5" y="4" width="14" height="16" rx="2"/><circle cx="12" cy="17" r="0.6" fill="#fff"/><path d="M9 4V2M15 4V2"/>
+  </g>
+  <text x="300" y="310" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="27" fill="#ffffff"><tspan x="300" dy="0">Smart Watch Series</tspan><tspan x="300" dy="30">X - Fitness &amp;</tspan><tspan x="300" dy="30">Health Tracker</tspan></text>
+  <text x="300" y="560" text-anchor="middle" font-family="Arial, sans-serif" font-weight="600" font-size="15" letter-spacing="2" fill="#ffffff" opacity="0.75">ELECTRONICS</text>
+</svg>
