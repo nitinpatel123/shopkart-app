@@ -328,12 +328,15 @@ async function loadOrders() {
       <h3>Recent orders (${orders.length})</h3>
       <div class="table-scroll">
       <table class="adm-table">
-        <thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Payment</th><th>Tracking</th><th>Update</th></tr></thead>
+        <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Tracking</th><th>Update</th></tr></thead>
         <tbody>
           ${orders.map((o) => `
             <tr data-id="${o.id}">
               <td style="font-size:11px;">${o.id.slice(-8)}</td>
-              <td>${o.user ? o.user.name : 'Deleted user'}</td>
+              <td>${o.user ? `${o.user.name}<br><span style="font-size:11px;color:var(--ink-soft);">${o.user.email}</span>` : 'Deleted user'}</td>
+              <td style="min-width:220px;max-width:320px;">
+                ${o.items.map((it) => `<div style="font-size:12.5px;line-height:1.5;">${it.name} <span style="color:var(--ink-soft);">×${it.qty}</span> <span style="color:var(--ink-soft);">— ₹${it.price.toLocaleString('en-IN')} each</span></div>`).join('')}
+              </td>
               <td>₹${o.total.toLocaleString('en-IN')}</td>
               <td>${o.paymentMethod === 'cod' ? 'COD' : 'Razorpay'}</td>
               <td><span class="pill ${o.trackingStatus}">${o.trackingStatus.replace(/_/g, ' ')}</span></td>
@@ -357,7 +360,6 @@ async function loadOrders() {
     panel.innerHTML = `<div class="msg err">${e.message}</div>`;
   }
 }
-
 /* ============================= COUPONS ============================= */
 async function loadCoupons() {
   const panel = document.getElementById('tab-coupons');
